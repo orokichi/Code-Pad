@@ -165,7 +165,11 @@ export function Workspace({ initialPad }: { initialPad?: { files: { html: string
   const showEditor = layout !== "preview";
   const showPreview = layout !== "editor";
   const stacked = layout === "vertical";
-  const showSidebar = sidebarOpen && (layout === "split" || layout === "vertical");
+  /**
+   * In the single-pane layouts the editor or preview already owns the whole
+   * shell, so Codepilot still rides along — just narrower and over the gutter.
+   */
+  const showSidebar = sidebarOpen;
 
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden bg-[var(--app-bg)] text-[var(--fg)]">

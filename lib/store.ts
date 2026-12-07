@@ -175,6 +175,7 @@ type Store = {
   updateSettings: (patch: Partial<Settings>) => void;
   resetSettings: () => void;
   setApiKey: (k: string) => void;
+  setHydrated: () => void;
 
   addMessage: (m: ChatMessage) => void;
   updateMessage: (id: string, patch: Partial<ChatMessage>) => void;
@@ -228,6 +229,7 @@ export const useStore = create<Store>()(
       updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
       resetSettings: () => set({ settings: { ...DEFAULT_SETTINGS } }),
       setApiKey: (k) => set({ apiKey: k }),
+      setHydrated: () => set({ hydrated: true }),
 
       addMessage: (m) => set((s) => ({ messages: [...s.messages, m] })),
       updateMessage: (id, patch) =>
@@ -286,8 +288,9 @@ export const useStore = create<Store>()(
         trace: s.trace.reference ? s.trace : { active: false, prompt: "", reference: null, loading: false, error: null },
       }),
       onRehydrateStorage: () => (state) => {
-        if (state) state.hydrated = true;
+        state?.setHydrated?.();
       },
+      skipHydration: false,
     }
   )
 );

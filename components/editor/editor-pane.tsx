@@ -215,6 +215,20 @@ export function EditorPane({
             </div>
           ))}
         </div>
+
+        {localSel && (
+          <button
+            onClick={() => {
+              onAskSelection(localSel);
+              setLocalSel(null);
+            }}
+            className="absolute bottom-3 right-4 z-30 flex animate-float-in items-center gap-1.5 rounded-lg border border-[var(--accent)]/40 bg-[var(--panel-bg)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--accent)] shadow-lg transition-transform hover:-translate-y-px"
+          >
+            <IconSparkles size={12} />
+            Ask Codepilot about this
+            <kbd className="ml-1 rounded border px-1 font-mono text-[9px] text-[var(--fg-muted)]">⌘K</kbd>
+          </button>
+        )}
       </div>
 
       {/* status bar */}
